@@ -60,11 +60,15 @@
     .pf-pill.dark:hover,.pf-pill.dark:focus-visible{background:#3a3550}
     .pf-main{position:relative;z-index:2}
 
-    .st-hero{height:100vh;min-height:560px;position:relative;pointer-events:none}
-    .st-hero-in{position:absolute;left:50%;top:24%;transform:translateX(-50%);display:grid;grid-template-columns:230px 300px;column-gap:20px;align-items:end;pointer-events:auto}
-    .st-caption{font:300 15px/1.45 var(--sans);color:#2c2a31;text-align:right;max-width:160px;justify-self:end;margin:0 0 6px}
-    .st-title{font:400 clamp(36px,4.2vw,48px)/1.06 var(--serif);letter-spacing:-.01em;margin:0}
-
+    .st-hero{height:100vh;min-height:600px;position:relative;pointer-events:none}
+    .st-hero-in{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) min(520px,44vw);gap:min(64px,5vw);align-items:center;max-width:1080px;margin:0 auto;padding:70px 32px 40px}
+    .st-hero-text{pointer-events:auto;justify-self:end;max-width:420px}
+    .st-caption{font:300 15px/1.45 var(--sans);color:#2c2a31;margin:0 0 14px;max-width:240px}
+    .st-title{font:400 clamp(38px,4.6vw,56px)/1.04 var(--serif);letter-spacing:-.015em;margin:0 0 22px}
+    .st-made{font:400 19px/1.4 var(--serif);margin:0;color:#2c2a31}
+    .st-made b{font-weight:600}
+    .st-face{width:100%;aspect-ratio:1}
+    .st-c1{color:#5b5bd6}.st-c2{color:#d9822b}.st-c3{color:#0f8a6c}.st-c4{color:#d23a70}.st-c5{color:#7c4dff}
     .st-step{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:0 20px;pointer-events:none}
     .st-step.top{align-items:flex-start;padding-top:22vh}
     .st-step.low{align-items:flex-end;padding-bottom:14vh}
@@ -80,7 +84,8 @@
     .st-legend.right li{flex-direction:row-reverse}
     .st-legend li.head{font:600 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#6a6672;margin-bottom:2px}
     .st-legend i{width:8px;height:8px;flex:none}
-    .pf[data-step=cats] .st-legend,.pf[data-step=hover] .st-legend,.pf[data-step^=time] .st-legend{opacity:1}
+    .pf[data-step=where] .st-legend.left,.pf[data-step=what] .st-legend.left,.pf[data-step=who] .st-legend.left,.pf[data-step=ai] .st-legend.left{opacity:1}
+    .st-legend.right{display:none}
 
     .st-tip{position:fixed;left:0;top:0;z-index:6;pointer-events:none;min-width:150px;max-width:230px;padding:9px 11px;border-radius:4px;color:#fff;font:13px/1.35 var(--sans);opacity:0;transition:opacity .15s}
     .st-tip.on{opacity:1}
@@ -117,7 +122,7 @@
     .st-foot{position:relative;z-index:2;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:880px;margin:0 auto;padding:28px 20px 40px;font-size:13px;color:var(--pf-soft);border-top:1px solid #ebe9f0}
     .st-foot button{font:inherit;color:var(--pf-ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
     @media(max-width:900px){.st-legend{display:none}}
-    @media(max-width:700px){.st-hero-in{grid-template-columns:118px 200px;column-gap:16px;top:18%}.st-caption{font-size:13px}.st-step.side{justify-content:center;align-items:flex-end;padding:0 20px 8vh}.st-cards{grid-template-columns:1fr}.st-sec{padding:90px 20px}.st-box{font-size:17px}}
+    @media(max-width:700px){.st-hero-in{grid-template-columns:1fr;align-content:center;gap:22px;padding:72px 22px 28px}.st-hero-text{justify-self:start}.st-face{width:min(92vw,400px);justify-self:center}.st-title{font-size:36px;margin-bottom:12px}.st-caption{font-size:13px;margin-bottom:8px}.st-made{font-size:17px}.st-step.side{justify-content:center;align-items:flex-end;padding:0 20px 8vh}.st-cards{grid-template-columns:1fr}.st-sec{padding:90px 20px}.st-box{font-size:17px}}
   </style>
 </head>
 <body>
@@ -169,19 +174,20 @@
     <main class="pf-main">
       <section class="st-hero" id="pf-top" data-step="hero">
         <div class="st-hero-in">
-          <p class="st-caption">Software, e-learning and AI developer in Quezon City, Philippines</p>
-          <h1 class="st-title">Dionel Victor Calderon Bawag</h1>
+          <div class="st-hero-text">
+            <p class="st-caption">Software, e-learning and AI developer in Quezon City, Philippines</p>
+            <h1 class="st-title">Dionel Victor Calderon Bawag</h1>
+            <p class="st-made">This is me, in <b data-fill="squares">16,384</b> squares.<br>Scroll, and they become the <b data-fill="total">27</b> things I've shipped.</p>
+          </div>
+          <div class="st-face" aria-hidden="true"></div>
         </div>
       </section>
 
-      <section class="st-step top" data-step="split"><p class="st-box">My work has two sides: <b>software</b> and <b>e-learning&nbsp;&amp;&nbsp;AI</b>.</p></section>
-      <section class="st-step top" data-step="cats"><p class="st-box">Most of it so far is software. Lately I'm shifting toward creating e-learning with AI.</p></section>
-      <section class="st-step low" data-step="hover"><p class="st-box">Each square is something I've built or used. <span class="st-hover-hint">Hover over</span> a square to see what it is.</p></section>
-      <section class="st-step side" data-step="time"><p class="st-box">Here's how it came together.</p></section>
-      <section class="st-step side" data-step="time-nu"><p class="st-box"><small>2024 · New Era University</small>I studied Information Technology.</p></section>
-      <section class="st-step side" data-step="time-ilms"><p class="st-box"><small>2024 – 2025 · ILMS</small>As a software developer, I built and maintained custom Moodle and aMember plugins with PHP, JavaScript, HTML, CSS, and MySQL, and worked with clients on tailored solutions.</p></section>
-      <section class="st-step side" data-step="time-fram"><p class="st-box"><small>2025 – now · Framedia</small>I make interactive learning with Storyline 360 and AI-assisted workflows, built reusable learning components, and an internal quotation and SOW automation system.</p></section>
-      <section class="st-step side" data-step="time-side"><p class="st-box"><small>On the side</small>I built GoDink, a pickleball club app with its own MCP server, and a ticketing automation tool.</p></section>
+      <section class="st-step top" data-step="count"><p class="st-box">Every square is something I shipped. Since 2024, that's <b data-fill="total">27</b> projects. <span class="st-hover-hint">Hover over</span> one to see what it is.</p></section>
+      <section class="st-step top" data-step="where"><p class="st-box">It started with code: <b data-fill="ilms">8</b> plugins at <b class="st-c1">ILMS</b>. Then came <b class="st-c2">Framedia</b>, and my own <b class="st-c3">side projects</b> at night.</p></section>
+      <section class="st-step top" data-step="what"><p class="st-box">Then I moved into learning. <b data-fill="courses">12</b> of my squares are <b class="st-c4">e-learning courses</b>, almost all made at Framedia.</p></section>
+      <section class="st-step top" data-step="who"><p class="st-box">For brands like these. <b data-fill="brands">14</b> projects went to clients I'm proud to have worked with.</p></section>
+      <section class="st-step top" data-step="ai"><p class="st-box">Lately, <b class="st-c5">AI</b> helps me build. <b data-fill="aiLine">15 of my 17</b> projects in <b data-fill="lastYear">2026</b> were made with Claude or Codex.</p></section>
 
       <section class="st-sec" id="pf-work" data-step="edges"><div class="st-wrap">
         <p class="st-kicker">Selected work</p><h2 class="st-h2">Things I've built</h2>
@@ -214,8 +220,8 @@
       </div></section>
 
       <section class="st-sec" id="pf-skills" data-step="edges"><div class="st-wrap">
-        <p class="st-kicker">Every square</p><h2 class="st-h2">My toolkit, by kind</h2>
-        <div class="st-groups" id="pf-skill-groups"></div>
+        <p class="st-kicker">Skills</p><h2 class="st-h2">My toolkit</h2>
+        <div class="st-groups"><div><h3>Programming &amp; Web</h3><div class="st-chips"><span class="st-chip">JavaScript</span><span class="st-chip">PHP</span><span class="st-chip">HTML</span><span class="st-chip">CSS</span><span class="st-chip">React</span><span class="st-chip">TypeScript</span><span class="st-chip">MySQL</span><span class="st-chip">PostgreSQL</span><span class="st-chip">Git</span></div></div><div><h3>AI Development</h3><div class="st-chips"><span class="st-chip">Claude</span><span class="st-chip">Claude Code</span><span class="st-chip">Claude Design</span><span class="st-chip">ChatGPT</span><span class="st-chip">Codex</span><span class="st-chip">Kiro</span><span class="st-chip">Power Automate</span></div></div><div><h3>E-Learning</h3><div class="st-chips"><span class="st-chip">Moodle</span><span class="st-chip">aMember</span><span class="st-chip">Articulate Storyline 360</span></div></div><div><h3>Development</h3><div class="st-chips"><span class="st-chip">Full-stack</span><span class="st-chip">API / system integration</span><span class="st-chip">Plugin development</span><span class="st-chip">Deployment</span><span class="st-chip">Self-managed servers</span></div></div></div>
       </div></section>
 
       <section class="st-sec st-contact" id="pf-contact" data-step="edges"><div class="st-wrap">
@@ -349,51 +355,51 @@
     };
     const hex=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
 
-    // ---------- What the squares stand for ----------
-    const SIDES={s:{name:'Software',color:'#5b5bd6'},e:{name:'E-learning & AI',color:'#f29d38'}};
-    const CATS={
-      web:{name:'Web apps',color:'#5b5bd6',side:'s'},
-      plug:{name:'LMS plugins',color:'#e0457b',side:'s'},
-      auto:{name:'Automation',color:'#12a37f',side:'s'},
-      code:{name:'Languages & frameworks',color:'#2f8fde',side:'s'},
-      course:{name:'Courses & content',color:'#f2a93b',side:'e'},
-      lms:{name:'LMS platforms',color:'#19b5c6',side:'e'},
-      ai:{name:'AI tools',color:'#d9603b',side:'e'},
-    };
-    // [kind, what it is, where it happened]
-    const ITEMS=[
-      ['plug','Custom Moodle plugins','ilms'],['plug','Custom aMember plugins','ilms'],['plug','Troubleshooting and optimizing LMS features','ilms'],['plug','Tailored solutions with clients','ilms'],
-      ['code','PHP','ilms'],['code','JavaScript','ilms'],['code','HTML','ilms'],['code','CSS','ilms'],['code','MySQL','ilms'],
-      ['lms','Moodle','ilms'],['lms','aMember','ilms'],
-      ['course','Articulate Storyline 360','fram'],['course','Interactive learning experiences','fram'],['course','Reusable learning components','fram'],['course','E-learning made with AI','fram'],
-      ['auto','Quotation and SOW automation','fram'],['auto','Power Automate','fram'],['code','Git','fram'],
-      ['ai','Claude','fram'],['ai','Claude Code','fram'],['ai','Claude Design','fram'],['ai','ChatGPT','fram'],['ai','Codex','fram'],['ai','Kiro','fram'],
-      ['web','GoDink owner dashboard','side'],['web','GoDink player app','side'],['web','GoDink court TV scoreboards','side'],['web','GoDink matchmaking engine','side'],['web','GoDink MCP server','side'],['web','Self-hosted on an Ubuntu mini PC','side'],
-      ['code','React','side'],['code','TypeScript','side'],['code','Fastify','side'],['code','PostgreSQL','side'],
-      ['auto','Event ticketing automation','side'],['auto','Puppeteer','side'],['auto','Discord notifications','side'],
-    ].map(([cat,label,group],i)=>({i,cat,label,group,side:CATS[cat].side,color:CATS[cat].color}));
-    const TIMELINE=[
-      {id:'nu',year:'2024',name:'New Era University'},
-      {id:'ilms',year:'2024 – 2025',name:'ILMS'},
-      {id:'fram',year:'2025 – now',name:'Framedia'},
-      {id:'side',year:'Side projects',name:'GoDink and more'},
+    // ---------- What the squares stand for: one square = one thing I shipped ----------
+    // REAL: projects I named myself. PLACEHOLDER: rough counts picked for now; change the numbers and years to real ones.
+    const P=(name,year,job,type,client,ai)=>({name,year,job,type,client,ai});
+    const many=(name,list,job,type,client)=>list.map(([year,ai])=>P(name,year,job,type,client,ai));
+    const PROJECTS=[
+      // REAL
+      P('AML Refresher voice-over',2026,'fram','course','Maya',true),
+      P('LearnWorlds report generator',2026,'fram','auto','Maya',true),
+      P('Quotation & SOW automation',2025,'fram','auto',null,true),
+      P('GoDink',2026,'side','app',null,true),
+      P('KoolPals horoscope archive',2026,'side','app',null,true),
+      P('MMDA transport simulation',2026,'side','app',null,true),
+      P('Ticketing automation',2025,'side','auto',null,false),
+      // PLACEHOLDER: [year, built with AI?] for each one
+      ...many('Moodle / aMember plugin',[[2024,false],[2024,false],[2024,false],[2024,false],[2024,false],[2025,false],[2025,false],[2025,false]],'ilms','plugin',null),
+      ...many('E-learning course',[[2025,false],[2026,true],[2026,true]],'fram','course','Jollibee Group'),
+      ...many('E-learning course',[[2026,true],[2026,true],[2026,true]],'fram','course','Maya'),
+      ...many('E-learning course',[[2025,false],[2026,true]],'fram','course','PCW'),
+      ...many('E-learning course',[[2026,true],[2026,true]],'fram','course','ECPAT'),
+      ...many('E-learning course',[[2025,false],[2026,true]],'fram','course','Globe'),
     ];
+    const JOBS={ilms:{name:'ILMS',color:'#5b5bd6'},fram:{name:'Framedia',color:'#f29d38'},side:{name:'Side projects',color:'#12a37f'}};
+    const TYPES={plugin:{name:'LMS plugin',color:'#2f8fde'},course:{name:'E-learning course',color:'#e0457b'},auto:{name:'Automation',color:'#f2a93b'},app:{name:'App or site',color:'#12a37f'}};
+    const BRANDS=[['Jollibee Group','jollibee'],['Maya','maya'],['PCW','pcw'],['ECPAT','ecpat'],['Globe','globe']];
+    const AI_C='#7c4dff';
+    // The photo: 128×128 squares. FACE_PAL is its colours; FACE is one colour number (base 36) per square.
+    const FACE_N=128;
+    const FACE_PAL=['#0f0f13','#1a2530','#2b2414','#2d3743','#3f391f','#534b39','#53591f','#6d634d','#6f752d','#8a7c62','#899037','#979663','#bf927d','#a1a79e','#adb256','#e1b799','#c2cbc5','#d7d862','#f8d8bc','#e4eeef'];
+    const FACE='9gdjjggdddgjj927954455492225j929955264444245640229d9425djjjd99gdjjggd7572488922205668b40766b95bgdd9igb96744bebbbggjjjjjjjd054222g7gjgddddjjjjg95dd5245552445gd749d4466427d5b754547797045jjgd9dgjjjdd974b75b7522405778720549dg99d757dg998979bdigdjjjjgjjjjd0554327djjjggjjjgggggd9d3dg9dd242djdg56944664427599d547b7742025djj9ggjjjgdgg9993947222254467209giddgjj72dbdieeb9bbed8bjjgjgjjjjd074442djjjjjjjjjjgjdgjd5dgdggg224dg972466644244975gg525622222027jjdjgdggjjddggd3g7g4240974f92059gb77dg2256788abb9bbbaedbjjjjjjjd372224jjjjjjjgddggjddd54d9997700479762444422222424dg40222224054595djjjjgjjgdgd35ggd24207b5474059bb666620565548bbbbbbd57gjjjjjjjg052247jjjjgggd99dd97g9549976520224644220000270222457009d945d3d55d9djjjjgjjjjjj75ggg39425db57005bb724884066467bb88bbbddggjgjgjjj9255725jjjjjgdd557507g97467764222244442204222g507d226429gddj907gdjdjjgjjjjjjjgj97jjj3742779590059724976209b79b8ba9ggddgggjdgbbdb5277920jjgjdjdd924449954264566242222245507722424jd42224b745d559dd9djjggggggggdg57jjj3522557740025225798525bibg6bbbbeef97dgdgd99g7554200d3d799d522242427d457777224202579209b62022d96244274670099974755dd753dgjjj51gg700025jjgb00542424697254969bbbaa8eddggjgggggg254d524999777d5d724574795297dg244222565207442222442022002592254224ddddgdddgjjjj37dgd20046bggg209754446b59igib978eebbeggjjjjjjjj724472549gjdggjgd557664444279d7242275577004222220740264204d924d72277dgggggdgjjjj37djj42246466620g97d745b49ifgb9446bijiigjjjgjjjg50022245ddd7dgjg9db4252522248652222959dg0075454005204422027907d5d9ddddgjgggdjjjj17dg702224224222799d247b45g977b9999bgggddggggggg3025020299999gjjdd95555505246552244b7dd50259b77000029bb902d7047dgjdgddgjddjgjjjj15g79220055200029642246b59g9ddgggjgdbbdgbbdbdjgj50220544ggd5499d5gddddd32924799222497bb5044bdd900209gdd40752225gjjdjdddjjgdddgjj033dj500299d520266445677027dgjgddjjjggggdd9bfdb7500005429gdd95325djjggd59939jjg22227999507978b740247ddg909g2297gjjdgdgggjjddjjjg007jd2200bb97400686668770474dgd55dbegggjddg988bbf70022243dddddjdjgj9d7527539g772222794420479g70200768bgg09d07d3djjggdgddjjgjjggd009g5000079555226a8ab8695446478beb8eeead9bd954668700254227354djjj777730020279542225d79g249bbd200027246bj59709djgggdggdd9d979g985005492002dd994225446697725ba84ab888aee8888bbb45567400229440729gjjdddgg7752022742205gdjj027bgg502027756894724499jjg7dggdgb96666840026822227gdjg024522544705eee88886668aeeaa8abb75694242592779gdg99dgjjgjgd93jdg22205jdjd0289gdj7200ggdd7902544dgjjjg9ggdgddgg8684546860220557b9029245655826aaeee8764488ae888a8a620440225749ddjjgj9dddjjjgg77jjg22222g754046467d9222gjjjd904402djjjjjd99668b88b895766a60220b679702i725555526eab849b944448a88668a64044222550445djjjjj94djdd937jjg22247gbb424022445024djjjjd07205gjjddg976424b64666224666224088d9904g745775525b62246b6674aeb8844468ab70242550220035dgjjgd9d493dg75224459990572422490047gjjjj0d707jj9579dg7224442424004566024067djg05jg59djgg55744445566446b886644688bdd4022502577d9dgjjjgd96909d42244445950jd5jgdjj4007jjjjd0d907jg974459d52742794220444402207bgjg07jg79gjjj7jj7572584545446a64220248872457479gjgjgjjjjjjj9720544222549gj95jd7jjd9d7209ggjjj07505jjg75d44405jgggg5442255920406gjjd02d4d9dggg0db747b9964265229bb5757996629574597g792dgjgggj424044d524445dj35gg5jjjgd5009jjjjg05407jjjj7dd5755jdgd94422dj9502707ggjd02729djjjj2jggdgggj979445jjgjjjgjjjgb29422542d9d25jg975557505dj724445640dg94dgjgd2003gjjjd27529djjgd355d97jgd947500dg9602706bgg702d257gjjj2jjjgdjgbddd776bdjjjjjjjgg62222222274204dggd9bgj9099g524427b4074202477d4203ddddd1201d5dggggd4544ddggddj42gdb90490d9b8405g0725ggi0bbbgb9dggg3dgg9gjjjjg56662452470202640479ggd77g704494244246202420456bj9022gjgjj3005g4djjjgd54599dgg9gg56d75405d0gdbb504j29676ab0686489igjjdjjjgdggjjjg66642222429754457459bbd754057442444992454207448d5002gjjgg5004d5bdddddd759277ggdd4474400250dbgg505d4i767420422688gjjg9gggjjjggd75440240442044dd2245468897d50jg542542dd0277504578b4004g7939322259b557447905545gd55026b6402506bdd707g274525928688668gjj7dgjjjjd35949524522447553dd09dd76867770jjd02444d709d55049966200295ddg500952425957593jd575545026886224058bb72594b442666bbf96aeeggdjjjjjjjg795d95d722249d905540595446b990jj902447j92jjjd2dbd642204dgjjj700gdd77ddgggj7dgggg95400668402409ddj90792942004b8ab6a8a8bjdjjjjjjjjjgggd4d52225dd2297702477g95d50jj902547j55jjjd077989520269ggj700ddjggdgjjgd1947442640099b40240jjjjd09g5j597526646668a88g9jjjjggd5779d94950525g7773793ddjjjg9d40gd742547j27gggd2b886642226866g9005jjjjjggjjg5d9b64452009bb40240dgjj90dg5g2dgd956bgedb88886gjgggeb9740222852554jdgj9gg5jjjjgd4542d9742549j249799088a885222baaagd00gjjjjjgdggj9544245b522djb4049068gj90dd7g46db648eebfb88a888abeaeeeb74992b54225ggjg9g73djjdd9554295444549d279b970beebb7224baaab702gjjjjjjjg9502496975769jd9224706beg52567e88b866aea88e88aa88aia8bbaab7gg2542424jjjg540595gg797924dd544545427bb642baab94202666650027dbgjjjjdgj5gigb624456b99222706aab422b68a8aa6aeeab8ea8aee8a888aeebiggj7624474jggj500dd9dg524647jj5225442248bb4298bdb42226a86600246446dgdgjjdjg77b47408eig424606aa8226b6889bb64aeheeaeae8a888a8aeeeigbf8a54492g39522ddj775224449jj42474954dd8b50bbbdg52248eab62058bbg779gjd74bb8dj59208eeb224708ab8226a8a85beb688bbaeheea8868ea8aaaeeea8e85272gddgd4d9j944424424bb42454754gg9840bbbdg52226668822456dd768gjd52445bd544788a8224508aa642888ea7bba8aeb888b8aaeeaaa8668aaeaaae82074jdb79d77d966644524887224452459d920bbbgj5025988882049bgg79bgjjj999b994627886522452aaa8428aaaa88aaaaaaae88baaeheaaaa88aeaeeeea22529e847db8b8646424246882455425975722bebdg2224gibee225dggjgdjjjjjgjggjdfd22888522247ba88408aaaea68aeeaaa8abaabbaeaaehheaa8aaaa84492aee87b666446bb6b055662555429d497209aabg2224dddeb2255djjg9dgjgg7jjgjd6b02788522450866522788aea6668eeaheaa8a8bb8eeehaea8668a86444286aa684bb88beeee058644455429ebgb4088be92245eeeef2255beijgd97dd9gjjjg9742444422452646542868aea86668eaeea8ea8bb6aeeheehaaeehea4454604a684bhhebabeb09b644575449b9b972bb8842425bbd8922579a6bbdbbdgdggjjgg944442442472466552888ea88668aee8ahhhe62448haee6aheeehhh6554628a8a4aa8ee88a808a454555449b68652bba852202eaeb7229gg85446447ddgggg99524442594472066742baaa886746baaeeheee4248hhea646aa88aaa4754a8688426aaeeeaa70ae74455547776665276bb72224bba88227dgdeeabbbbb5bbaba84422222444420745428aaaaea846ehhhhhhhhhhhhhhhha44888aaeh474486666528eaaeb8650be704575449976662766852245566662248eeaeeeee845888886422222444542244544beaeeeee4bhhaeahhhhhhehhhhh6646aeea8a772466666508866664940be72455544b857b72968b722447b776226eeaeea888b549699992222202245224547448eeehhhh26eeehhhhhhhebaaa8heahhhhe88hb527e6664526644466840eb52457547b647894866b92242775762288868eaeee844866665202200424522522744aeeehea82eea88ehhhhhhaa56ahhhhheea8ah6474eb66882768888be20bf725755478759b4266685225595497247666bbaaeeh67ieebb8200000424522522747a8aeha860bb6866eheaehhhe86ahhhheb668b42d2688a8b268aeb88822fb52755744876b702566b64245bb8962478bbb68beee95eehbb92022464445224245488aaaa86606ha424eee888hhha68aaee86666842336b6ahi5bhhhbbbe52b62277574467297227866544579ba842477886899bb974bhhbeb2220488547504247496aheae8706he4048ahaeehhhh8866aa66448644528b8ehh298eebf8i427524777568a62752458b74547978ab44477888b9b99795eehab8222226b54542485757568aae8628a8a888eaehaaeehe46aeeb4248655598behhe2766446bf45b70479778aeb6b5245bb422225988b444b9b7668efbb94eee8a620446684472258774546664864476ba8aeeaaa88aeha8aeeef724687559aa6888088b6479925ie2479978aabbe54459e4000007689255b779b889bbe74beaaa6496866554722565554246646642646688886aaeeaehe8468ab6a8685457e88aa80bb8a8a9747b804775766a86727576bb20022777757333557b8bbbi74bba885028664454742205752456644422426466ba68aa66a88a68868488669529hhhheb2e888a8b947bb05777786bb79252798b4005575475001133359bebb74beb6e6008644244522205752245445242746686ahe8aabea8a888488468989525eeeeee28b88aab647970577776887552529b8542245721100000333129b9774ee98e5009622244422205542222000242524be88eb85986868664260004545252a88886246aeb8664795057975476745052984444255521000551301112bb972be7792007622224522007550245455222666bb64596778954644544225566255486668628886886624b527759764454505496442527550004fji511110077772ee8eb40079522445220275402252575247745b752764b562748022540478724426888f928666668625742477977467550727642202572003iiic770000047752ee6ei200dd2224452202755000000002255044422445995242200462044422222446ba72b688ea642552455777656757272995220245000ciiiiccc500029942ff79d20055252445220475400222000225202447545525222224444222522422478eeeb2ebba8b642542457776424457074ddb722254004iijjjijjji502b952995b9002202424452225754022200002222442464220042224544222247444255a8a884084bb8eb4075047777564457909295454224400gic59fif559g579745gb797222222422474225542242222222444566442202444444224222444444257ebb875267b768b5045257757997997705299754425527f7df97979dc77dg747f97744222224022522055442222244222257442445554222644222244442200228b86772b8667755247455757b54755707297454247427i975cci99779cb9949955444422444242540255442222442224464244694222466644442442222222498bb5792b96677552772559777557555092974542252cciciiicjciiiccb99555544444444422425502554222242422257444455542224444444444244422220988b9872849677672454579544447554272554542242cfifffciifcffif77744544444444442452420254424422244425444669744424565442444664224454228aa8a62b6b8666725545557554244244727745444529iiiiic799fiifi75544544444444442442520452444244446227888a8642226555422564889554444424868685286668866275455757b747542492552542455diiiiiiiiiiiifg54445545566666669b525425525446b866b22bfbea6422266975444468bb66544444256542642aa888866074557556444744249277242227bbiiiifccc9ciif75555556666686699975245545258be86aeb079779646468879754468abe855444444254544642a888642429455775544554204b276742229eb9iiiifccfiif95755666688866779764424eb4549eeeehb942b9996666888665446888ae8686554422226abab42884444242925575425526449b92eee44227997fiiiiiiiifc2115788ab8669b997769525ib5449eeeeec9279b76888866686668aebaea666424422224a8866224244242529455c7446248eehhb2ehb22249710cffiiiiif9901137bb97777777979bf725b7544cebeccb47ffe8eee8888a8868aaeeehea886666686546666402422224252745575568ehheeee90bf924259000c9cccc9977c00134b777777777b99bb42595545fcccfbehhheeeea88eeaaa8beeehhhhe8868aea668556664202666445242944575dhheeeeeeh87bb724257000cc99977779f403319b9777777899889424f7547iifbehehhheb8a98eeeeeeeehhehhee666aehbbb98452664444566446457f55795beeeeeehabbbbb744473100ffcc99999cff3333478768888888889424i5449fb9efebaefebbeffhhhhhhhhehhhhheeeiheb9bb9b752244444478679baeb44754eehhhheb8875be542471102fffcccc9ccfd01314b888886688aaeb209f4429ehiiiiiifffhhhhhhhhhhhhhhhhhiiiicc997788888444244224468b8aeeb25755hhhhhba887bbba542431117iffccccccff11310279ba88899baab625fb544ehhhffifffiihhhhhhhhhhhhhhhhhhfb8866668a88a6244444048abeeeeeeb44556hheaeebeffeaab5444300119ifffffffi5110003357ba9bb9bee74fii9544ffhhfhhhhheehheeehhhhhhhhhhhhhhea8aa8aa88888020468aeeeeeeeeehb55756a8aehheeaaaaa8444511110029fffffi700011131335798beb857fbb75544fifeehhhhhhifefhhhhhhhhhhhhheheeeeeeeeaa88aa06aeheeebaaaeehhh755556beeeba8aaaaaa8555311013100059ff700111113333337bff75biiebe4445beihhhhhhhhheehhhhehhhhehhhhe88a888aaaaaaea82eeeebaaaaeehhebb554558eba8aaeeaaaa87553131000131000510111111113333339b8ahihehhe2245feehhhhhhhhhhhhhhhhhhhhhhheaab9988aeaeeeeea82eaaaaaaehheeaaeb455448aaaaeaa66868b7333311101003331001111311111331333bhhhehhhe64479eehheeeeeeeeeeeeeeeeheeee8aa888baaaaaeaeheea2aaaaaehheaaaehe825554888aaa8886669933333111300110000131111111333313117heaaeeaa457ff8eeeheehee88aaeeeeheeheheeaea8888888aeeheae84aaeehheaaaeeeee82457488888888abbb73333311111311001013311111113333131137aaaaaa64888aeeeeheeehhehheeaaaeeehheeeaaa86888eaeheaaaee4eheeaaeeeaaeeee45545768888aaaebb933333111131113310133311133333331111013beea86ab88aeeeeeeeeeehhheea8aaeeeehea6688888aeeeea888aea4eeaaee88aehhea845477588aeeeaaaef5333333133313111113331113333333310110134b8668eea8beaeeaaaeaeeeaaa86eeaeeea868668a8aeea866a8aa882a8eeeaeehheea88454455aeebbbiiii73133333133333311113331133333333311110311786e868aaee8aaaaeeaeee8864aaaheaa666668aaeaa8886688aaae28ba8aehhha86686255557heb98befff33133333133131311133311133333333311110111468ea88baeeebeaaaa8aha688aaaaa864468688eea886666688aeee6baeehhhe8668686444579eb9beeebb51313333133311133133331133333333331111011108haeeeeaaaeeeeaa6aa686aa8aaa6864468a888886668688a8aaa84heehhea8688a8845445778befea6661311311313333111333333113333333333111101110beaaeeaaaeaaaa888aaaaeaa8aa88666888a66888aa8888aa888664eaaa8886888666224449b68688666413113113133333113333331333333333331111011104aa6eee88888eea68aa8aeeeeeaaa88aeeaaaaeaa88aa88666666848888664446668644445db6aaa6866111311113333333113331331333333333331111011102a88aeaaaaea6846aaehhea88eeeeeaaa86888668888886648688648ehhea666688a42445599a84668851111131133333331333133113333333333131110111018aaaeeaaaa6668a84aaaeeeehhe8886664668aea88a86888aa8886hheahha68888a4244449eha8888b4111013113333333333313311333333333311111011101888ee68a446aaa88aeaehhhea8664646668aee88aea8aaaaaa6884h88eeha6eeahe2242225ehhhhe6a11110111133333333531133113333333333313110111017eeeea866aa88aa8aeheeaeaa66444668aeeeaaaeeaaaaeaa88a86a86888ehhhhaa2252245heheeh8601110111133333333311133113333333333111110100019he66688aeaa6ehaaeeheae66444466aeeaa8888a88aeeea8aeee84668aaheaa8642454555a8haeeeb01110111033333333310331133333333313111110101016a8aa8eaae8a66aaeeeeaa664466aa8aa8868666a8aaeaa8aa86eea88aaaeaea8842454457eeeeehhb011101000333333331003311333333331111111001000156688eheaeeeeehhheeaea666668aa8886688688a8aaa68a686aa648e888eeeh8642445457a66aeaeb011110000333333310013111333333331111111000000156eaaa8aaaeeeehheea886666686aa88688688686666666888aeeb66666aeeeha9227595556668eehb01111000035331111003311333333333111111100000014ahhheaa8ehhhheea8886646868aa888a86866666866a666668ae884264622aha402545545866ehhh801101000033311110013311333333331111331100000014hhhhhhhehhhhhha8866646aaa8a8aa8868666686886a868eeaaa84440008eehe422454477646a8aa411101000013111100013113333333331113331100100032hhhhhehhhhhhhhha88668a8aaeaaa6868a886886888868eaeba462200006ae8b222544579888866h310111000013111000133113333333311113331000000131ahhhhhhhhhheahhh86aa8a8ee886688888a8888886888aea8866664002488ee44224545596666hhe310111100003110001331113333333311113331000000311ahhhehhhheheeehhhea8688a888aeea8a88aa886888aa88666666442204266842245545794644ee73301101000011000013311333333333111133110000011116hheehhhehhhee8ehhaae648hhhheheaea8e8aaaa88866668a6a6444402000242244545554426e643301101000010000133111333333331111333100000031134a8ahhhhheeaaa8ahaa886ehehhehhheehea868a666868ehhhhhh44442007db42242545542446eh43301101000110000133111333333331111333100000111134aahheae6a666668e8686ehaaaehhaaaaha88aae8e8668hhhhheh54bb24244440222547742424ee1331010000010000133111333333331111133310000110001186eeaa66ea68a866668aaeaaa64648ee8eaeeeea66ahhhhehaah220200222240222457744444493331010000010001331113333333331111333310000001111388ha68884a86e88aaaeeea8a646666666a8eeehehhhhhehhhhee04022662222244494594556523333101000010000133113333333331111133310100001133336ehe8ea62886aa68hebaa846666886646866aeaaeeeee648ehee6a8668644444244865d4445953333300000010001333133333333331111333311100001333334hha66a62b6eeeehha8aa688664402668a46eeaaaae46aaaaheahhhhhhea86644468869b648b71333300000010003331133333333311111333101100000011136hhea68648aea88eh84664242688646664228a8a8aa66aa88ahhhhheeaa642268aeeae8aeaee81333110000100013311333333333311111333111100110001115aea6886668eaeeeha6686466468246a82246a8a688428a68eh68688666464688aeeaaaeeeeh71333110000100133313133333333111113333011000111100114aa6aa8a888ae846ae646666666602686446eeea66a884668aaa66688aaeeeeeaaaaeheaaeaa41331110001001333111133333331111113331111000111101316hheee86646aa8886ee468886644666224486a866486aa466heh88aaaeeehhhhhhheaeaefaab1133111100100333111113313333111111333113101011111331ahehhee664668488aa8668666644464244a886a68a88ae856668868888aaaaehhhhhhhhehhhe13331111001133311111313313311111133311331010011333318hhaa8ee446486646ee8a666644264644666684224888a6024668aeeehhhhhhhehhhhhhhhhhb1333311100133111111111111331111113331133103111333310aheeheae446ea8868a6ee8686242022444666aea664868604562ehhheeeehhhhhhheeeeaeee711311111000100010111111133111111333113330031333110108aaha26642448884aeeeahheeae00244466666ee868a86442222hhhhhhhhheahhhaaa8a8aaa411333111100000110111111331111113333133310111300111108a8888e8288a8a64aehhheaehhe620222466886a626688444544hhhhheeaaa88aa88aaaaaaa1133331111000011001101133311111333113331103103111111168888aheeehheea4hhhhhhhaeahhhaa446866664402220224646eeeaaaa888aeeea8a88aaaa113113111000011101101133311111331111331011310331111316aaeahheeaehhaaahehhhheheeahhhe8a464666422204244246a88a88a88aaaaaaaa8a8aaa611111310100001103333333111111111133301000330013311333beaahhehheaa8aeeaheeehaehheheehhee44644440004442486a888eeheeeeeaaeaa8a888a613131110100011113333333311111311133300001301101533334686aa8aeaea68hhehhehh68e86866488h8244242200224222aa86888aaa8bbaeea88888888411331131100011133333331111113111333300313101311333335888eea888668ehhhhhhea8haea668ae8aea224622224442226a6';
+    // Colours for the switch's two falling columns.
+    const SIDE_PALETTE={s:['#5b5bd6','#e0457b','#12a37f','#2f8fde'].map(hex),e:['#f2a93b','#19b5c6','#d9603b'].map(hex)};
 
     // ---------- Shared helpers ----------
     // The switch uses the same small squares as the story, snapped to a grid.
     const CELL=12,BOX=7;
     const cellOf=v=>Math.floor(v/CELL)*CELL+CELL/2;
-    function shuffle(a){for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+    function shuffle(a,rand=Math.random){for(let i=a.length-1;i>0;i--){const j=(rand()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
     // Exactly n cells from a list, in random order (repeating the list if it is short).
     function take(cells,n,w,h){if(!cells.length)cells=[[cellOf(w/2),cellOf(h/2)]];shuffle(cells);return Array.from({length:n},(_,i)=>cells[i%cells.length]);}
-    // Two tall columns of cells in the middle of the screen, like the portfolio hero:
-    // software on the left, e-learning & AI on the right. Each cell: [x, y, side, row].
+    // Two tall columns of cells in the middle of the screen. Each cell: [x, y, side, row].
     function columnCells(w,h){
       const cx=cellOf(w/2),top=CELL*2.5,rows=Math.max(20,Math.floor((h-CELL*5)/CELL)),out=[];
       for(let r=0;r<rows;r++)out.push([cx-CELL,top+r*CELL,'s',r],[cx,top+r*CELL,'e',r]);
       return out;
     }
-    const SIDE_PALETTE={s:Object.values(CATS).filter(c=>c.side==='s').map(c=>hex(c.color)),e:Object.values(CATS).filter(c=>c.side==='e').map(c=>hex(c.color))};
     // Grid cells covered by whatever is drawn on screen inside root: lines of text, logos, the story squares.
     function pageCells(root,w,h){
       const seen=new Set(),out=[],range=document.createRange(),onScreen=r=>r.width>1&&r.height>1&&r.bottom>0&&r.top<h&&r.right>0&&r.left<w;
@@ -409,121 +415,169 @@
     const nextFrame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
     const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
-    // ---------- The scroll story ----------
+    // ---------- The scroll story: my photo, made of everything I shipped ----------
     const story=(()=>{
       const root=VIEWS.portfolio.el,canvas=root.querySelector('.st-canvas'),g=canvas.getContext('2d'),tip=root.querySelector('.st-tip');
-      const heroIn=root.querySelector('.st-hero-in'),caption=root.querySelector('.st-caption'),title=root.querySelector('.st-title');
+      const faceBox=root.querySelector('.st-face'),legend=root.querySelector('.st-legend.left');
       const steps=[...root.querySelectorAll('[data-step]')].filter(el=>el!==root);
-      let w=0,h=0,dpr=1,frame=0,step='hero',stepAt=0,hover=-1,chipHi=-1,last=0;
-      const sq=ITEMS.map(it=>({it,x:0,y:0,s:0,a:0,c:hex(it.color),delay:it.i*9}));
-      // A fixed shuffle, so the hero columns look mixed like confetti.
-      const order=ITEMS.map(it=>it.i).sort((a,b)=>Math.sin(a*91.7)-Math.sin(b*91.7));
-      const bySide=side=>order.map(i=>ITEMS[i]).filter(it=>it.side===side);
-      const byCat=side=>ITEMS.filter(it=>it.side===side).sort((a,b)=>Object.keys(CATS).indexOf(a.cat)-Object.keys(CATS).indexOf(b.cat));
+      const INK='#0d0c10',FAINT='#c9c5d2';
+      const buckets=new Map();let w=0,h=0,dpr=1,frame=0,step='hero',stepAt=0,hover=-1,last=0,lay=null,layKey='';
 
-      function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
-      // Lay out a list of items in a grid; align 'c' centres it, 'r' ends at x, 'l' starts at x.
-      function grid(list,x,y,cols,gap,align,out,extra){
-        const rows=Math.ceil(list.length/cols),width=(Math.min(cols,list.length)-1)*gap;
-        const x0=align==='r'?x-width:align==='l'?x:x-width/2,y0=y-((rows-1)*gap)/2;
-        list.forEach((it,k)=>{out[it.i]={x:x0+(k%cols)*gap,y:y0+Math.floor(k/cols)*gap,...extra};});
+      // Every cell of the photo is a square. A few of them (a fixed shuffle) are my projects;
+      // the rest only help draw the photo, and fade away when it breaks apart.
+      let seed=7;const rand=()=>((seed=(seed*16807)%2147483647)/2147483647);
+      const pix=[...FACE].map(ch=>parseInt(ch,36)),PAL=FACE_PAL.map(hex);
+      const cells=shuffle(pix.map((v,c)=>c),rand);
+      const mk=(day,cell)=>({day,cell,x:rand()*innerWidth,y:-30-rand()*innerHeight*.6,s:0,a:0,c:hex(INK),delay:rand()*520});
+      // (`day` is the project for a project square, null for a photo-only square.)
+      const sq=PROJECTS.map((p,i)=>mk(p,cells[i])).concat(cells.slice(PROJECTS.length).map(c=>mk(null,c)));
+      sq.slice(0,PROJECTS.length).forEach((q,i)=>q.delay=i*28);   // projects arrive one after another
+      const FAINT_RGB=hex(FAINT);
+
+      // The client logos (same as in the terminal), drawn on the canvas for the "brands" step.
+      const logos={};
+      for(const [,key] of BRANDS){
+        const svg=(typeof LOGOS!=='undefined'&&LOGOS[key])||'';if(!svg)continue;
+        const vb=(svg.match(/viewBox="([^"]+)"/)||[])[1],[, , vw,vh]=(vb||'0 0 4 1').split(/\s+/).map(Number);
+        const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace(/currentColor/g,INK));
+        logos[key]={im,ratio:vw/vh};
       }
-      // Where every square should be for a step, plus what to draw around them.
-      function layout(name){
-        const t=[],narrow=w<640,cx=w/2,labels=[];
-        const tl=name.startsWith('time');
-        if(name==='hero'){
-          const cr=caption.getBoundingClientRect(),tr=title.getBoundingClientRect(),mid=(cr.right+tr.left)/2,y0=Math.max(cr.bottom,tr.bottom)+18;
-          for(const [side,dx] of [['s',-7],['e',7]])bySide(side).forEach((it,k)=>{t[it.i]={x:mid+dx,y:y0+k*13,s:7,a:1,c:it.color};});
-        }else if(name==='split'||name==='cats'){
-          const gap=narrow?13:15,cols=narrow?4:5,y=h*.66,lx=w*(narrow?.27:.33),rx=w*(narrow?.73:.67);
-          for(const [side,x] of [['s',lx],['e',rx]]){
-            const list=name==='split'?bySide(side):byCat(side);
-            grid(list,x,y,cols,gap,'c',t,{s:9,a:1});
-            if(name==='split')list.forEach(it=>{t[it.i].c=SIDES[side].color;});
-            labels.push({text:SIDES[side].name,x,y:y-((Math.ceil(list.length/cols)-1)*gap)/2-26,font:`400 ${narrow?16:19}px Newsreader, Georgia, serif`,align:'center'});
+
+      function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);layKey='';}
+
+      // Lay groups of squares side by side, each a small grid with its label underneath.
+      // groups: [{label, logo?, idx:[project index…], sub?}]
+      function grouped(groups){
+        const narrow=w<640,gapC=narrow?1:1.6;
+        const shapes=groups.map(gr=>{const n=Math.max(1,gr.idx.length),c=Math.max(1,Math.ceil(Math.sqrt(n*(narrow?.8:1))));return {c,r:Math.ceil(n/c)};});
+        const cols=shapes.reduce((a,s)=>a+s.c,0)+gapC*(groups.length-1),rows=Math.max(...shapes.map(s=>s.r));
+        const pitch=Math.min(narrow?34:46,(w*(narrow?.92:.6))/cols,(h*(narrow?.3:.34))/rows);
+        const y0=h*(narrow?.44:.42)+(rows*pitch<h*.3?(h*.3-rows*pitch)/2:0);
+        let x=(w-cols*pitch)/2;const pos=[],labels=[];
+        groups.forEach((gr,k)=>{
+          const {c,r}=shapes[k];
+          gr.idx.forEach((pi,j)=>{pos[pi]={x:x+(j%c+.5)*pitch,y:y0+(r-1-Math.floor(j/c)+.5)*pitch+(rows-r)*pitch};});  // stacked from the bottom
+          labels.push({kind:'group',text:gr.label,sub:gr.sub,logo:gr.logo,x:x+c*pitch/2,y:y0+rows*pitch+(narrow?16:20),wmax:c*pitch+gapC*pitch*.9,narrow});
+          x+=(c+gapC)*pitch;
+        });
+        return {pos,size:pitch*.8,labels};
+      }
+      const idxWhere=f=>PROJECTS.map((p,i)=>i).filter(i=>f(PROJECTS[i]));
+      const plural=(n,word)=>`${n} ${word}${n===1?'':'s'}`;
+      // Each step: how the projects are grouped, and what colour each square is.
+      const STEPS={
+        count:{groups:()=>[{label:'',idx:PROJECTS.map((p,i)=>i)}],color:()=>INK},
+        where:{groups:()=>Object.entries(JOBS).map(([id,j])=>({label:j.name,sub:plural(idxWhere(p=>p.job===id).length,'project'),idx:idxWhere(p=>p.job===id)})),color:p=>JOBS[p.job].color,legend:()=>Object.values(JOBS)},
+        what:{groups:()=>STEPS.where.groups(),color:p=>TYPES[p.type].color,legend:()=>Object.values(TYPES)},
+        who:{groups:()=>BRANDS.map(([name,key])=>({label:name,logo:key,idx:idxWhere(p=>p.client===name)})).concat([{label:'In-house',sub:'and my own',idx:idxWhere(p=>!p.client),faded:true}]),color:p=>p.client?TYPES[p.type].color:FAINT,legend:()=>Object.values(TYPES)},
+        ai:{groups:()=>[...new Set(PROJECTS.map(p=>p.year))].sort().map(y=>{const idx=idxWhere(p=>p.year===y).sort((a,b)=>PROJECTS[b].ai-PROJECTS[a].ai),n=idx.filter(i=>PROJECTS[i].ai).length;return {label:String(y),sub:`${n} of ${idx.length} with AI`,idx};}),color:p=>p.ai?AI_C:FAINT,legend:()=>[{name:'Built with AI',color:AI_C},{name:'Without AI',color:FAINT}]},
+      };
+      function drawLabel(l){
+        g.textAlign='center';g.textBaseline='top';g.fillStyle=INK;
+        let y=l.y;
+        if(l.logo&&logos[l.logo]&&logos[l.logo].im.complete){
+          const L=logos[l.logo],lh=l.narrow?16:26,lw=Math.min(l.wmax,lh*L.ratio),hh=lw/L.ratio;
+          g.drawImage(L.im,l.x-lw/2,y,lw,hh);y+=hh+6;
+        }else if(l.text){g.font=`400 ${l.narrow?13:17}px Newsreader, Georgia, serif`;g.fillText(l.text,l.x,y);y+=l.narrow?17:22;}
+        if(l.sub){g.font=`400 ${l.narrow?10.5:12}px Inter, system-ui, sans-serif`;g.fillStyle='#6a6672';g.fillText(l.sub,l.x,y);}
+      }
+      // The photo, snapped to whole screen pixels so the squares stay crisp.
+      let faceKey='',faceT=null;
+      function face(){
+        const r=faceBox.getBoundingClientRect(),key=[r.left,r.top,r.width,dpr].map(Math.round).join('|');
+        if(key===faceKey)return faceT;
+        const dev=Math.max(1,Math.floor(r.width*dpr/FACE_N)),pitch=dev/dpr,gap=dev>=6?1/dpr:0,size=pitch-gap;
+        const ox=Math.round((r.left+(r.width-pitch*FACE_N)/2)*dpr)/dpr,oy=Math.round((r.top+(r.width-pitch*FACE_N)/2)*dpr)/dpr;
+        faceKey=key;
+        return faceT=sq.map(d=>({x:ox+(d.cell%FACE_N)*pitch+size/2,y:oy+Math.floor(d.cell/FACE_N)*pitch+size/2,s:size,a:1,c:FACE_PAL[pix[d.cell]],rgb:PAL[pix[d.cell]]}));
+      }
+      // Where every square should be for a step, plus the text drawn around them.
+      function layout(name,now){
+        const key=name+'|'+w+'|'+h;
+        if(name==='hero'){const f=face();if(!lay||lay.t!==f){lay={t:f,labels:[]};layKey=key;}return lay;}
+        if(layKey!==key){
+          const S=STEPS[name],t=[];let labels=[];
+          if(!S){sq.forEach(q=>t.push({x:q.x,y:q.y+60,s:q.s*.4,a:0,c:FAINT}));}   // past the story: everything fades
+          else{
+            const groups=S.groups(),G=grouped(groups);labels=G.labels;
+            const faded=new Set(groups.filter(gr=>gr.faded).flatMap(gr=>gr.idx));
+            sq.forEach((q,i)=>{
+              if(!q.day){t.push({x:q.x,y:q.y+60,s:q.s*.4,a:0,c:FAINT});return;}
+              const p=G.pos[i];t.push({x:p.x,y:p.y,s:G.size,a:faded.has(i)?.55:1,c:S.color(q.day)});
+            });
           }
-        }else if(name==='hover'){
-          const gap=narrow?17:20,cols=narrow?3:4,y=h*.4;
-          grid(byCat('s'),cx-14,y,cols,gap,'r',t,{s:narrow?12:13,a:1});
-          grid(byCat('e'),cx+14,y,cols,gap,'l',t,{s:narrow?12:13,a:1});
-        }else if(tl){
-          const ax=narrow?cx:w*.4,top=h*(narrow?.14:.2),bottom=h*(narrow?.6:.8),gap=narrow?11:13,s=narrow?7:8;
-          const focus=name==='time'?null:name.slice(5);
-          TIMELINE.forEach((node,k)=>{
-            const y=top+(bottom-top)*k/(TIMELINE.length-1),on=!focus||focus===node.id;
-            const soft=bySide('s').filter(it=>it.group===node.id),learn=bySide('e').filter(it=>it.group===node.id);
-            soft.forEach((it,j)=>{t[it.i]={x:ax-16-j*gap,y,s,a:on?1:.18};});
-            learn.forEach((it,j)=>{t[it.i]={x:ax+16+j*gap,y,s,a:on?1:.18};});
-            labels.push({node:true,x:ax,y,a:on?1:.3});
-            labels.push({text:`${node.year} · ${node.name}`,x:ax,y:y-18,font:'500 12px Inter, system-ui, sans-serif',align:'center',pill:true,a:on?1:.35});
-          });
-          labels.unshift({line:true,x:ax,y0:top-34,y1:bottom+30});
-        }else{ // 'edges': two thin columns at the screen edges while the rest of the page scrolls
-          const gap=narrow?7:9,s=narrow?4:5;
-          for(const [side,x] of [['s',narrow?6:14],['e',narrow?w-6:w-14]]){
-            const list=byCat(side),y0=h/2-((list.length-1)*gap)/2;
-            list.forEach((it,k)=>{t[it.i]={x,y:y0+k*gap,s,a:narrow?.55:.9};});
-          }
+          t.forEach(p=>p.rgb||(p.rgb=hex(p.c)));
+          lay={t,labels};layKey=key;
         }
-        for(const it of ITEMS){const p=t[it.i];if(!p.c)p.c=it.color;}
-        return {t,labels};
+        return lay;
       }
       function draw(now){
         const dt=Math.min(50,now-(last||now));last=now;
-        const k=reducedMotion?1:1-Math.pow(1-.1,dt/16.7);
-        const {t,labels}=layout(step),since=now-stepAt;
+        const k=reducedMotion?1:1-Math.pow(1-.085,dt/16.7);
+        const {t,labels}=layout(step,now),since=now-stepAt,fade=reducedMotion?1:Math.min(1,since/600);
         g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-        const fade=reducedMotion?1:Math.min(1,since/450);
-        for(const l of labels){
-          g.globalAlpha=(l.a??1)*fade;
-          if(l.line){g.strokeStyle='#0d0c10';g.lineWidth=1;g.beginPath();g.moveTo(l.x+.5,l.y0);g.lineTo(l.x+.5,l.y1);g.stroke();}
-          else if(l.node){g.fillStyle='#fdfcff';g.strokeStyle='#0d0c10';g.lineWidth=1.2;g.beginPath();g.arc(l.x+.5,l.y,4,0,Math.PI*2);g.fill();g.stroke();}
-          else{
-            g.font=l.font;g.textAlign=l.align;g.textBaseline='middle';
-            if(l.pill){const tw=g.measureText(l.text).width;g.fillStyle='#efeef4';g.beginPath();g.roundRect(l.x-tw/2-8,l.y-10,tw+16,20,10);g.fill();}
-            g.fillStyle='#0d0c10';g.fillText(l.text,l.x,l.y);
-          }
-        }
-        g.globalAlpha=1;
+        // Squares of the same colour are drawn together: far fewer colour changes, so 16k squares stay smooth.
+        if(buckets.size>3000)buckets.clear();
+        let hov=null;
         sq.forEach((d,i)=>{
           const p=t[i],go=reducedMotion||since>d.delay;
-          if(go){d.x+=(p.x-d.x)*k;d.y+=(p.y-d.y)*k;d.s+=(p.s-d.s)*k;d.a+=(p.a-d.a)*k;const c=hex(p.c);d.c=d.c.map((v,j)=>v+(c[j]-v)*k);}
-          const big=i===hover||i===chipHi?1.6:1,s=d.s*big;
-          g.globalAlpha=Math.max(0,Math.min(1,i===chipHi?1:d.a));
-          g.fillStyle=`rgb(${d.c[0]|0},${d.c[1]|0},${d.c[2]|0})`;g.fillRect(d.x-s/2,d.y-s/2,s,s);
-          if(big>1){g.strokeStyle='#0d0c10';g.lineWidth=1;g.strokeRect(d.x-s/2-2.5,d.y-s/2-2.5,s+5,s+5);}
+          if(go){
+            d.x+=(p.x-d.x)*k;d.y+=(p.y-d.y)*k;d.s+=(p.s-d.s)*k;d.a+=(p.a-d.a)*k;
+            const c=p.rgb;d.c[0]+=(c[0]-d.c[0])*k;d.c[1]+=(c[1]-d.c[1])*k;d.c[2]+=(c[2]-d.c[2])*k;
+            if(Math.abs(c[0]-d.c[0])+Math.abs(c[1]-d.c[1])+Math.abs(c[2]-d.c[2])<3){d.c[0]=c[0];d.c[1]=c[1];d.c[2]=c[2];}
+          }
+          let s=d.s*(i===hover?1.7:1);
+          if(d.day&&d.day.today&&step!=='hero'&&step!=='edges'&&!reducedMotion)s*=1+.35*Math.max(0,Math.sin(now/260));
+          if(d.a<.01||s<.3||d.x<-s||d.y<-s||d.x>w+s||d.y>h+s)return;
+          const ck=((d.c[0]|0)<<16)|((d.c[1]|0)<<8)|(d.c[2]|0);if(ck!==d.ck){d.ck=ck;d.fs=`rgb(${d.c[0]|0},${d.c[1]|0},${d.c[2]|0})`;}
+          const ds=Math.max(1,Math.round(s*dpr))/dpr,X=Math.round((d.x-s/2)*dpr)/dpr,Y=Math.round((d.y-s/2)*dpr)/dpr;
+          if(i===hover){hov={X,Y,ds,fs:d.fs,s};return;}
+          const al=Math.min(20,Math.round(d.a*20)),key=ck*32+al;
+          let b=buckets.get(key);if(!b){b={fs:d.fs,a:al/20,r:[]};buckets.set(key,b);}
+          b.r.push(X,Y,ds);
         });
+        for(const b of buckets.values()){
+          if(!b.r.length)continue;
+          g.globalAlpha=b.a;g.fillStyle=b.fs;const r=b.r;
+          for(let j=0;j<r.length;j+=3)g.fillRect(r[j],r[j+1],r[j+2],r[j+2]);
+          r.length=0;
+        }
+        if(hov){g.globalAlpha=1;g.fillStyle=hov.fs;g.fillRect(hov.X,hov.Y,hov.ds,hov.ds);g.strokeStyle=INK;g.lineWidth=1;g.strokeRect(hov.X-2.5,hov.Y-2.5,hov.ds+5,hov.ds+5);}
+        g.globalAlpha=fade;
+        for(const l of labels)drawLabel(l);
         g.globalAlpha=1;
       }
       const shown=()=>document.documentElement.dataset.view==='portfolio';
       const loop=now=>{draw(now);frame=shown()?requestAnimationFrame(loop):0;};
       function pickStep(){
         let next='hero';for(const el of steps)if(el.getBoundingClientRect().top<h*.55)next=el.dataset.step;
-        if(next!==step){step=next;stepAt=performance.now();root.dataset.step=step;hideTip();}
+        if(next!==step){
+          step=next;stepAt=performance.now();root.dataset.step=step;layKey='';hideTip();
+          const L=STEPS[step]&&STEPS[step].legend;
+          if(L)legend.innerHTML=L().map(x=>`<li><i style="background:${x.color}"></i>${x.name}</li>`).join('');
+        }
       }
       function showTip(i){
-        const d=sq[i],it=ITEMS[i];hover=i;
-        tip.innerHTML=`<b>${CATS[it.cat].name}</b>${it.label}`;tip.style.background=it.color;
-        const tw=tip.offsetWidth,x=Math.min(w-tw-10,d.x+14),y=Math.max(10,d.y-tip.offsetHeight-12);
+        const d=sq[i],p=d.day;hover=i;
+        tip.innerHTML=`<b>${p.year} · ${p.client||JOBS[p.job].name}</b>${p.name}<br>${TYPES[p.type].name}${p.ai?' · built with AI':''}`;
+        tip.style.background=step==='count'?INK:step==='ai'?(p.ai?AI_C:'#8a8496'):step==='where'?JOBS[p.job].color:TYPES[p.type].color;
+        const tw=tip.offsetWidth,x=Math.min(w-tw-10,Math.max(10,d.x+14)),y=Math.max(10,d.y-tip.offsetHeight-12);
         tip.style.transform=`translate(${x}px,${y}px)`;tip.classList.add('on');
       }
       function hideTip(){hover=-1;tip.classList.remove('on');}
       function probe(e){
-        if(!shown())return;
-        if(e.target.closest&&e.target.closest('a,button,.st-box,.st-card,.st-chip,input')){hideTip();return;}
+        if(!shown()||!STEPS[step])return hideTip();
+        if(e.target.closest&&e.target.closest('a,button,.st-box,.st-card,input,.st-hero-text')){hideTip();return;}
         let best=-1,bestD=1e9;
-        sq.forEach((d,i)=>{if(d.a<.5)return;const dx=d.x-e.clientX,dy=d.y-e.clientY,dist=dx*dx+dy*dy,r=Math.max(9,d.s);if(dist<r*r&&dist<bestD){best=i;bestD=dist;}});
+        sq.forEach((d,i)=>{if(!d.day||d.a<.5||d.s<4)return;const dx=d.x-e.clientX,dy=d.y-e.clientY,dist=dx*dx+dy*dy,r=Math.max(8,d.s*.7);if(dist<r*r&&dist<bestD){best=i;bestD=dist;}});
         best>=0?showTip(best):hideTip();
       }
-      // Side legends and the toolkit list are built from the same ITEMS.
-      for(const [side,cls] of [['s','left'],['e','right']]){
-        root.querySelector('.st-legend.'+cls).innerHTML=`<li class="head">${SIDES[side].name}</li>`+Object.values(CATS).filter(c=>c.side===side).map(c=>`<li><i style="background:${c.color}"></i>${c.name}</li>`).join('');
-      }
-      document.getElementById('pf-skill-groups').innerHTML=Object.entries(CATS).map(([key,c])=>`<div><h3>${c.name}</h3><div class="st-chips">${ITEMS.filter(it=>it.cat===key).map(it=>`<span class="st-chip" data-item="${it.i}"><i style="background:${c.color}"></i>${it.label}</span>`).join('')}</div></div>`).join('');
-      root.addEventListener('pointerover',e=>{const c=e.target.closest('.st-chip[data-item]');chipHi=c?+c.dataset.item:-1;});
-      root.addEventListener('pointerout',e=>{if(e.target.closest('.st-chip[data-item]')&&!e.relatedTarget?.closest?.('.st-chip[data-item]'))chipHi=-1;});
-      addEventListener('scroll',()=>{chipHi=-1;},{passive:true});
+      // Fill in the numbers in the text.
+      const n=f=>PROJECTS.filter(f).length,lastYear=Math.max(...PROJECTS.map(p=>p.year));
+      const fills={squares:(FACE_N*FACE_N).toLocaleString(),total:PROJECTS.length,ilms:n(p=>p.job==='ilms'),courses:n(p=>p.type==='course'),
+        brands:n(p=>!!p.client),lastYear};
+      {const a=n(p=>p.year===lastYear&&p.ai),b=n(p=>p.year===lastYear);fills.aiLine=a===b?`All ${b}`:`${a} of my ${b}`;}
+      root.querySelectorAll('[data-fill]').forEach(el=>{el.textContent=fills[el.dataset.fill]??el.textContent;});
       root.querySelector('.st-hover-hint').textContent=matchMedia('(hover: none)').matches?'Tap':'Hover over';
       addEventListener('scroll',()=>{if(shown())pickStep();},{passive:true});
       addEventListener('resize',()=>{if(shown()){resize();pickStep();}});
@@ -531,7 +585,7 @@
       addEventListener('pointerdown',probe,{passive:true});
       return {
         refresh(){if(!shown())return;resize();pickStep();if(!frame)frame=requestAnimationFrame(loop);},
-        squares:()=>sq.filter(d=>d.a>.5&&d.x>-20&&d.x<w+20&&d.y>-20&&d.y<h+20),
+        squares:()=>sq.filter(d=>d.a>.5&&d.s>2&&d.x>-20&&d.x<w+20&&d.y>-20&&d.y<h+20),
       };
     })();
 
