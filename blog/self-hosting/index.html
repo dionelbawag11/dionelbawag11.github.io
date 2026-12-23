@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fdfcff">
+<meta name="description" content="My pickleball app runs on a small computer at home. What it costs, how people get in, and what can go wrong.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can a website live in my house?">
+<meta property="og:description" content="Mine does. It runs on a small computer at home.">
+<meta property="og:url" content="https://onie.is-a.dev/blog/self-hosting/">
+<meta property="og:image" content="https://onie.is-a.dev/blog/self-hosting/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Can a website live in my house? — Dionel Bawag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<header class="top"><a class="me" href="/">Dionel Bawag</a><nav class="acts"><a class="pill" href="/blog/">Blog</a><a class="pill dark" href="mailto:bawagdionel@gmail.com">Email me</a></nav></header>
+<main>
+<article class="page">
+  <figure class="stage"><canvas id="pic" width="1024" height="1024" role="img"></canvas><figcaption class="cap" id="cap"></figcaption></figure>
+  <div class="story" id="story">
+    <section class="on" data-s="home" data-alt="A house with a small computer glowing in the window">
+      <h1>Can a website live in my house?</h1>
+      <p class="meta">December 2026 · 2 min read</p>
+      <p>Mine does. My pickleball app, <a href="https://godink.org" target="_blank" rel="noreferrer">GoDink</a>, runs on a small computer at home. I enjoy electronics, and I'm learning to run my own apps instead of renting a server.</p>
+    </section>
+    <section data-s="note" data-alt="An old black computer with a handwritten red label">
+      <h2>The first website lived on one computer</h2>
+      <p>By the end of 1990, <a href="https://home.cern/science/computing/the-birth-of-the-web/short-history-web/" target="_blank" rel="noreferrer">the first web server</a> was running at CERN, on the computer in Tim Berners-Lee's office.</p>
+      <p>It had a handwritten label in red ink: "This machine is a server. DO NOT POWER IT DOWN!!"</p>
+    </section>
+    <section data-s="server" data-alt="Three phones send questions to a small computer and get pages back">
+      <h2>A server is a computer that stays on</h2>
+      <p>Your phone asks for a page. The server sends it back. Then it waits for the next one.</p>
+      <p>That's most of the job. It doesn't have to be a big machine.</p>
+    </section>
+    <section data-s="find" data-alt="A search passes over many boxes until one lights up">
+      <h2>First, I had to find mine</h2>
+      <p>My mini PC was on and had internet. But I had no spare cable or monitor for it.</p>
+      <p>So my first job was to find it on my own home network, then control it from my other computer.</p>
+    </section>
+    <section data-s="cost" data-alt="24 blocks fill up, one for each hour, while a few coins add up">
+      <h2>What does it cost to keep it on?</h2>
+      <p>One small mini PC used <a href="https://servethehome.com/fanless-intel-n100-firewall-and-virtualization-appliance-review/4" target="_blank" rel="noreferrer">about 12 watts</a> in a test while doing nothing. At <a href="https://context.ph/2026/12/11/generation-costs-lift-meralco-electricity-in-december/" target="_blank" rel="noreferrer">₱15.59 per kWh</a>, Meralco's December rate, that's around ₱135 a month.</p>
+      <p>About ₱4.50 a day. Mine may use more or less.</p>
+    </section>
+    <section data-s="tunnel" data-alt="Visitors go to a cloud, and the cloud passes them to a small house">
+      <h2>How do people get in?</h2>
+      <p>I don't open my home network to everyone.</p>
+      <p>I use <a href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/" target="_blank" rel="noreferrer">a tunnel</a>. My computer calls out to Cloudflare first, and visitors come in through that connection. They never need to know where my house is.</p>
+    </section>
+    <section data-s="wrong" data-alt="The house goes dark, then the light comes back and the saved copy returns">
+      <h2>What can go wrong?</h2>
+      <p>The power goes out. The internet goes down. A drive breaks. In a big company, a team fixes that. At home, the team is me.</p>
+      <p>So every night, GoDink makes a backup and sends a copy somewhere outside my house.</p>
+    </section>
+    <section data-s="board" data-alt="A small circuit board makes a light blink">
+      <h2>Electronics feels the same</h2>
+      <p>In 2005, a teacher in Italy wanted his students to build electronics fast. The boards they had were too weak and too expensive. So he helped make a simpler one: <a href="https://spectrum.ieee.org/the-making-of-arduino" target="_blank" rel="noreferrer">Arduino</a>.</p>
+      <p>You connect a light, write a few lines, and it blinks. You know right away if you got it right.</p>
+    </section>
+    <section data-s="button" data-alt="A button is pressed beside a pickleball court and the score goes up">
+      <h2>Where the two meet</h2>
+      <p>Nobody wants to hold a phone while playing pickleball.</p>
+      <p>So one idea I'm exploring is a small wireless button beside the court. Press it, and GoDink adds the point.</p>
+    </section>
+    <section data-s="night" data-alt="At night every window goes dark, except one small green light">
+      <h2>So, can a website live in your house?</h2>
+      <p>Yes. An old laptop is enough to start.</p>
+      <p>Just tell everyone at home not to turn it off.</p>
+    </section>
+  </div>
+</article>
+<aside class="notes">
+  <h2>References</h2>
+  <ol>
+    <li><a href="https://home.cern/science/computing/the-birth-of-the-web/short-history-web/" target="_blank" rel="noreferrer">A short history of the Web</a><br>CERN</li>
+    <li><a href="https://servethehome.com/fanless-intel-n100-firewall-and-virtualization-appliance-review/4" target="_blank" rel="noreferrer">Fanless Intel N100 review</a><br>ServeTheHome, June 2023</li>
+    <li><a href="https://context.ph/2026/12/11/generation-costs-lift-meralco-electricity-in-december/" target="_blank" rel="noreferrer">Generation costs lift Meralco electricity in December</a><br>Context.ph, December 11, 2026</li>
+    <li><a href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/" target="_blank" rel="noreferrer">Cloudflare Tunnel</a><br>Cloudflare Docs</li>
+    <li><a href="https://spectrum.ieee.org/the-making-of-arduino" target="_blank" rel="noreferrer">The Making of Arduino</a><br>IEEE Spectrum</li>
+  </ol>
+  <p>My computation: 12 watts × 24 hours × 30 days = 8.64 kWh. 8.64 × ₱15.59 = about ₱135.</p>
+  <p class="back"><a href="/blog/">All posts</a></p>
+</aside>
+</main>
+<script src="/blog/squares.js"></script>
+<script>
+const INK='#17151d',ASK='#5b5bd6',PAGE='#12a37f',LED='#35d49a',WALL='#fbefd2',ROOF='#eb6834',DOOR='#a9583a',WIN='#dcedfb',LINE='#a9a4bd',PALE='#eeecf5',RED='#d9365e',CLOUD='#cfe3f8',COIN='#f0b429',BOX='#2b2836';
+const rnd=k=>mod(Math.sin(k*127.1+3.7)*43758.5,1),mix=(a,b,u)=>a+(b-a)*u;
+const tint=(a,b,u)=>'#'+[1,3,5].map(i=>Math.round(mix(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),clamp(u))).toString(16).padStart(2,'0')).join('');
+const along=(p,u)=>{const n=p.length-1,i=Math.min(n-1,Math.floor(clamp(u)*n)),f=clamp(u)*n-i;return [mix(p[i][0],p[i+1][0],f),mix(p[i][1],p[i+1][1],f)]};
+
+/* the big house: a mini PC sits in the left window */
+const house=(o,t,c={})=>{const {wall=WALL,roof=ROOF,win=WIN,up=WIN,door=DOOR,led=1,pc=BOX}=c;
+  for(let j=0;j<10;j++)box(o,15-j,4+j,2+2*j,1,(i,b)=>j>4&&j<8&&i>j-2&&i<j+3?up:roof);
+  box(o,7,14,18,15,(i,j)=>i>1&&i<10&&j>2&&j<11?win:i>11&&i<16&&j>7?door:wall);
+  box(o,10,22,6,2,pc);o.push([14.6,22.5,LED,.55*led]);for(let i=0;i<8;i++)o.push([9+i,24,'#a9583a',1])};
+const small=(o,x,y,c={})=>{const {roof=ROOF,wall=WALL,led=1}=c;for(let j=0;j<5;j++)box(o,x+4-j,y+j,2+2*j,1,roof);box(o,x+1,y+5,8,7,(i,j)=>i>0&&i<7&&j>0&&j<5?WIN:wall);box(o,x+3,y+8,4,2,BOX);o.push([x+5.8,y+8.4,LED,.6*led])};
+const cloud=(o,x,y,c=CLOUD)=>[[4,4],[2,8],[0,12],[0,13],[1,11]].forEach(([a,w],j)=>box(o,x+a,y+j,w,1,c));
+const phone=(o,x,y,on)=>box(o,x,y,5,8,(i,j)=>i>0&&i<4&&j>0&&j<7?(on>.5&&j%2&&j<6?PAGE:WIN):INK);
+const NUM=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001','111100111001111','111100111101111','111001001001001','111101111101111','111101111001111'];
+const digit=(o,x,y,n,c)=>[...NUM[n]].forEach((b,k)=>o.push([x+k%3,y+(k/3|0),b==='1'?c:'#3a3648',1]));
+
+const SCENES={
+  home:t=>{const o=[];box(o,0,29,32,1,LINE);house(o,t,{led:.75+.35*Math.sin(t*4)});box(o,2,24,3,5,(i,j)=>j<3?PAGE:'#a9583a');box(o,27,22,4,7,(i,j)=>j<4?'#0b7a5f':i===1||i===2?'#a9583a':PAGE);
+    for(let k=0;k<14;k++){const v=mod(t*.16+k/14,1),p=along([[13,21],[13,14],[k%2?4+rnd(k)*6:22+rnd(k)*7,1.5+rnd(k+5)*7]],v);o.push([p[0],p[1],PAGE,.7*Math.min(1,v*6,(1-v)*6)])}return o},
+  note:t=>{const o=[],w=.12*Math.sin(t*2);box(o,1,3,17,14,(i,j)=>i>1&&i<15&&j>1&&j<12?(j%2===0&&i<4+rnd(j)*9?'#8f8aa3':'#f4f2fa'):BOX);box(o,7,17,5,2,BOX);box(o,4,19,11,1,BOX);box(o,2,23,15,4,(i,j)=>(i+j)%2?'#4b465c':BOX);
+    box(o,20,14,11,13,(i,j)=>i===10||j===0?'#4b465c':BOX);box(o,0,27,32,1,LINE);
+    box(o,21,17+w,9,7,'#ffffff');for(const [y,n] of [[18,7],[19.5,5],[21,7],[22.4,6]])for(let i=0;i<n*1.6;i++){const s=clamp((mod(t,9)-.8-(y-18)*.55-i*.06)/.12);o.push([21.7+i*.66,y+w+.12*Math.sin(i*2.1+y),RED,.55*s])}return o},
+  server:t=>{const o=[],P=[2,12,22];const T=5;P.forEach((y,n)=>{const u=mod(t+n*1.7,T)/T;phone(o,2,y,u>.78?1:0)});
+    box(o,21,11,10,10,(i,j)=>j===3||j===6?'#4b465c':BOX);for(let k=0;k<3;k++)o.push([28.6,12+k*3.2,LED,.6*(.6+.4*Math.sin(t*5+k*2))]);
+    P.forEach((y,n)=>{const u=mod(t+n*1.7,T)/T,a=clamp(u/.32),b=clamp((u-.45)/.33);for(let k=0;k<3;k++){const p=along([[7,y+3],[14,y+3],[20,15.5]],a-k*.07);o.push([p[0],p[1],ASK,a>k*.07&&a<1?.85:0])}
+      for(let k=0;k<9;k++){const p=along([[19,14.5],[13,y+2.5],[6.6,y+2.5]],b);o.push([p[0]+k%3,p[1]+(k/3|0),PAGE,b>0&&b<1?.95:0])}});return o},
+  find:t=>{const o=[],u=t%9,hit=clamp((u-4.9)/.5)*(1-clamp((u-8.5)/.4));for(let k=0;k<25;k++){const x=1+k%5*6.2,y=1+(k/5|0)*6.2,me=k===17,s=k/25*4.6,look=clamp(1-Math.abs(u-.3-s)*5);
+      box(o,x,y,5,5,(i,j)=>me?tint(tint(PALE,BOX,hit),ASK,look):tint(tint(PALE,'#f7f6fb',hit),ASK,look));o.push([x+3.4,y+3.4,me?tint(LINE,LED,hit):LINE,.6+(me?.5*hit*(.7+.3*Math.sin(t*6)):0)])}return o},
+  cost:t=>{const o=[],u=t%12,h=clamp((u-.6)/9)*24,end=1-clamp((u-11.4)/.5);for(let k=0;k<24;k++){const f=clamp(h-k)*end;box(o,1.5+k%6*5,1+(k/6|0)*5,4,4,(i,j)=>tint(PALE,ASK,clamp(f*4-(3-j))))}
+    const DISC=[[1,0],[2,0],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[3,2],[1,3],[2,3]];for(let c=0;c<5;c++){const g=clamp(h/24*4.5-c)*end;for(const [i,j] of DISC)o.push([2+c*5.8+i,24+j,c===4&&i>1?PALE:tint(PALE,COIN,g*(g>=.98||c===4?1:.55)),1])}return o},
+  tunnel:t=>{const o=[];cloud(o,10,2);small(o,1,17);for(let k=0;k<13;k++)o.push([k,29,LINE,1]);box(o,13,16,1,14,LINE);
+    for(let k=0;k<20;k++){const p=along([[7,16],[7,11],[11,7.5]],(k>>1)/9),d=k%2?.75:-.75;o.push([p[0]+(k>9?d*.5:d),p[1]+(k>9?d*.8:0),'#9cc4ee',.8])}
+    [[20,24],[24,24],[28,24],[22,28],[26,28]].forEach(([x,y],k)=>{box(o,x,y-1,1,1,INK,.95);box(o,x,y,1,2,k%2?'#6f6a80':ASK,1)});
+    for(let k=0;k<15;k++){const v=mod(t*.15+k/15,1),up=v<.5,q=[[20,23],[24,23],[28,23],[22,27],[26,27]][k%5],p=up?along([q,[q[0]*.6+8,13],[17,7],[11,8],[7,11],[7,16],[6,24]],v*2):along([[6,24],[7,16],[7,11],[11,8],[17,7],[q[0]*.6+8,13],q],v*2-1);o.push([p[0]+.2,p[1],up?ASK:PAGE,.85*Math.min(1,v*14,(1-v)*14)])}return o},
+  wrong:t=>{const o=[],u=t%13,off=clamp((u-5)/.15)*(1-clamp((u-8.6)/.4)),G=(c,d)=>tint(c,d,off);cloud(o,18,0);box(o,0,29,32,1,LINE);
+    house(o,t,{wall:G(WALL,'#8b879a'),roof:G(ROOF,'#5c586c'),win:G(WIN,'#3a3648'),up:G(WIN,'#3a3648'),door:G(DOOR,'#4b465c'),led:off>.5?0:.9});
+    for(let k=0;k<12;k++){const up=clamp((u-.8-k*.14)/1.7),dn=clamp((u-9.3-k*.1)/1.5),p=along([[12+k%4,21],[13,12],[21+k%6*1.3,1.6+(k/6|0)*1.5]],ease(up)*(1-ease(dn)));o.push([p[0],p[1],PAGE,.75*clamp(up*8)*(1-clamp((dn-.85)/.15))])}return o},
+  board:t=>{const o=[],b=Math.sin(t*3.2)>0?1:0;box(o,2,15,19,14,(i,j)=>j===0||j===13?(i%2?'#17151d':'#1b6f8a'):'#1f8a9e');box(o,0,18,4,4,'#c9c6d6');box(o,9,20,8,4,BOX);for(let i=0;i<8;i+=2){o.push([9+i,19,'#c9c6d6',.6]);o.push([9+i,24,'#c9c6d6',.6])}o.push([5,25,LED,.7]);
+    for(let k=0;k<14;k++){const p=along([[18,14],[18,11],[24,11],[24,14]],k/13);o.push([p[0],p[1]-.0,RED,.7])}for(let k=0;k<12;k++){const p=along([[20,28.5],[27,28.5],[27,15]],k/11);o.push([p[0],p[1],INK,.7])}
+    box(o,23,5,6,8,(i,j)=>j===0&&(i===0||i===5)?'#fdfcff':b?(i===1&&j>0&&j<4?'#ffd9c7':ROOF):'#f3c3ae');box(o,22,13,8,1,b?'#c94f20':'#d9a48f');
+    for(let k=0;k<9;k++){const a=Math.PI+k/8*Math.PI,r=6.2;o.push([25.5+Math.cos(a)*r*.95,7+Math.sin(a)*r,COIN,b?.8:0])}return o},
+  button:t=>{const o=[],T=4,n=Math.floor(t/T)%9,u=t%T,press=clamp(1-Math.abs(u-2.6)*5),s=u>2.75?n+1:n;box(o,1,12,20,18,(i,j)=>i===0||i===19||j===0||j===17||j===5||j===12||(i===10&&(j<5||j>12))?'#ffffff':j>5&&j<12?'#7fc4e8':'#2f8fde');for(let i=0;i<22;i++)o.push([i,20.6,INK,i%2?.9:.7]);
+    const v=u/2.4,z=v<1?Math.abs(Math.sin(v*Math.PI*2)):0,p=v<1?[mix(6,15,v<.5?v*2:2-v*2),v<.5?mix(15,26,v*2):mix(26,15,v*2-1)]:[mix(6,12,clamp((v-1)*4)),mix(15,29,clamp((v-1)*4))];o.push([p[0],p[1]-z*2,'#d7f23a',1.1+z*.5]);
+    box(o,11,1,13,8,BOX);digit(o,13,2.5,s,'#d7f23a');digit(o,19,2.5,4,'#ffffff');
+    box(o,24,24,7,5,'#c9c6d6');box(o,25,22.4+press*1.2,5,2,RED);for(let k=0;k<6;k++){const w=clamp((u-2.6-k*.03)/.5),q=along([[27,21],[27,9],[25,5]],w-k*.05);o.push([q[0],q[1],PAGE,w>k*.05&&w<1?.8:0])}return o},
+  night:t=>{const o=[],u=t%14,back=clamp((u-13.2)/.7),off=a=>clamp((u-a)/.35)*(1-back),SKY='#232042';box(o,0,0,32,29,SKY);for(let k=0;k<22;k++)o.push([rnd(k)*31,rnd(k+40)*13,'#fff6d8',.22+.13*Math.sin(t*1.7+k*2)]);
+    [[1,0],[2,0],[0,1],[1,1],[0,2],[1,2],[1,3],[2,3]].forEach(([i,j])=>o.push([26+i,2+j,'#fff1bf',1]));box(o,0,29,32,1,'#15132b');
+    house(o,t,{wall:'#4a4570',roof:'#6b3b4a',win:tint('#ffd97a','#2d2952',off(3.4)),up:tint('#ffd97a','#2d2952',off(1.6)),door:'#38335a',pc:'#17151d',led:2+.4*Math.sin(t*3)});
+    for(let k=0;k<8;k++){const a=k/8*6.283;o.push([14.6+Math.cos(a)*2.1,22.4+Math.sin(a)*2.1,LED,off(3.6)*(.4+.2*Math.sin(t*3))])}return o},
+};
+const CAPS={
+  server:key(ASK,'A question')+key(PAGE,'A page'),
+  find:key(LED,'My mini PC'),
+  cost:key(ASK,'1 block = 1 hour')+key(COIN,'1 coin = ₱1'),
+  tunnel:key(ASK,'Visitors')+key(PAGE,'GoDink'),
+  wrong:key(PAGE,'Backup'),
+};
+play(SCENES,CAPS);
+</script>
+</body>
+</html>
