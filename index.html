@@ -334,7 +334,7 @@ function frame(now){
 }
 
 /* ---- scroll picks the question ---- */
-const phone=()=>innerWidth<=820,behavior=still?'auto':'smooth';
+const phone=()=>innerWidth<=820;
 $('logos').innerHTML=Object.keys(NAMES).map(k=>`<span role="img" aria-label="${NAMES[k]}" title="${NAMES[k]}">${LOGOS[k]}</span>`).join('');
 
 for(const k in BUILD){const sec=document.querySelector(`section[data-s="${k}"]`);
@@ -348,9 +348,9 @@ story.prepend(...copy());story.append(...copy());
 const secs=[...story.children],topOf=s=>s.getBoundingClientRect().top;
 const focusY=()=>phone()?(document.querySelector('.stage').getBoundingClientRect().height+innerHeight)/2:innerHeight/2;
 const offBy=s=>{const r=s.getBoundingClientRect();return r.top+r.height/2-focusY()};     // how far a question is from the reading spot
-let on=-1,near=Q_N,idle=0,touching=false,wide=innerWidth;
+let on=-1,near=Q_N,idle=0,touching=false,wide=innerWidth,fly=0;
 real.forEach((s,i)=>{const b=document.createElement('button');b.title=s.firstElementChild.textContent;b.setAttribute('aria-label',b.title);b.innerHTML='<i></i>';
-  b.onclick=()=>scrollBy({top:[0,1,2].map(k=>offBy(secs[i+k*Q_N])).sort((a,b)=>Math.abs(a)-Math.abs(b))[0],behavior});$('nav').append(b)});
+  b.onclick=()=>flyTo(i);$('nav').append(b)});
 let built=false;
 function setBuilt(v){built=v;const k=real[on].dataset.s;
   story.querySelectorAll('.build').forEach(b=>{const mine=v&&b.parentNode.dataset.s===k;b.setAttribute('aria-pressed',mine);b.textContent=mine?'Back to the picture':'System design';b.parentNode.classList.toggle('built',mine)});
@@ -367,14 +367,24 @@ function pick(){
   pic.setAttribute('aria-label',real[on].dataset.alt);go(real[on].dataset.s,performance.now());
 }
 function recenter(){const k=Math.floor(near/Q_N);if(k!==1)scrollBy({top:(1-k)*(topOf(secs[Q_N])-topOf(secs[0])),behavior:'instant'})}
-const settle=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(!touching){pick();recenter()}},140)};
+const settle=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(!touching&&!fly){pick();recenter()}},140)};
+/* A dot takes the short way round. The page is moved frame by frame, not with a "smooth" scroll:
+   a slow phone can pause that one, and recenter() would then cut it off at the wrong question. */
+function flyTo(i){
+  cancelAnimationFrame(fly);fly=0;pick();recenter();
+  const s=[0,1,2].map(k=>secs[i+k*Q_N]).sort((a,b)=>Math.abs(offBy(a))-Math.abs(offBy(b)))[0],from=offBy(s),ms=still?0:Math.min(1200,450+Math.abs(from)/innerHeight*110);let t1=0;
+  const step=now=>{t1=t1||now;const u=ms?clamp((now-t1)/ms):1;scrollBy({top:offBy(s)-from*(1-ease(u)),behavior:'instant'});
+    if(u<1)fly=requestAnimationFrame(step);else{fly=0;pick();settle()}};
+  fly=requestAnimationFrame(step)}
+const land=()=>{if(fly){cancelAnimationFrame(fly);fly=0;settle()}};       // the reader takes over
+for(const e of ['wheel','touchstart','pointerdown','keydown'])addEventListener(e,land,{passive:true});
 addEventListener('scroll',()=>{pick();const end=document.documentElement.scrollHeight-innerHeight;
-  if(scrollY<innerHeight||scrollY>end-innerHeight)recenter();       // a very fast scroll reached the edge of the copies
+  if(!fly&&(scrollY<innerHeight||scrollY>end-innerHeight))recenter();       // a very fast scroll reached the edge of the copies
   settle()},{passive:true});
 addEventListener('touchstart',()=>{touching=true},{passive:true});
 for(const e of ['touchend','touchcancel'])addEventListener(e,()=>{touching=false;settle()},{passive:true});
 const jump=i=>scrollBy({top:offBy(secs[Q_N+i]),behavior:'instant'});
-addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;jump(Math.max(0,on))}pick()});
+addEventListener('resize',()=>{land();if(innerWidth!==wide){wide=innerWidth;jump(Math.max(0,on))}pick()});
 history.scrollRestoration='manual';jump(0);pick();requestAnimationFrame(frame);
 </script>
 </body>
